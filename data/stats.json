@@ -1,0 +1,437 @@
+{
+  "metadata": {
+    "province": "Lampung",
+    "year": 2025,
+    "available_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "n_districts": 15,
+    "metric_crs": "EPSG:32748",
+    "export_crs": "EPSG:4326",
+    "correlation_method": "Spearman rank correlation (scipy.stats.spearmanr)",
+    "cross_district_definition": "CAT basins with kategori containing 'lintas' (CAT lintas kabupaten/kota and CAT lintas provinsi)"
+  },
+  "correlations": [
+    {
+      "id": "area_vs_shared_basin",
+      "label": "Harvested area vs. cross-district basin share",
+      "x_key": "shared_basin_share",
+      "y_key": "harvested_area",
+      "x_label": "Cross-district CAT share",
+      "y_label": "Harvested area",
+      "x_unit": "%",
+      "y_unit": "clumps",
+      "rho": 0.1197,
+      "p_value": 0.6708,
+      "n": 15
+    },
+    {
+      "id": "productivity_vs_shared_basin",
+      "label": "Productivity vs. cross-district basin share",
+      "x_key": "shared_basin_share",
+      "y_key": "productivity",
+      "x_label": "Cross-district CAT share",
+      "y_label": "Productivity",
+      "x_unit": "%",
+      "y_unit": "ton/tree",
+      "rho": 0.2663,
+      "p_value": 0.3374,
+      "n": 15
+    },
+    {
+      "id": "area_vs_productivity",
+      "label": "Harvested area vs. productivity",
+      "x_key": "harvested_area",
+      "y_key": "productivity",
+      "x_label": "Harvested area",
+      "y_label": "Productivity",
+      "x_unit": "clumps",
+      "y_unit": "ton/tree",
+      "rho": -0.1431,
+      "p_value": 0.6109,
+      "n": 15
+    }
+  ],
+  "districts": [
+    {
+      "district_name": "Bandar Lampung",
+      "district_area_km2": 183.57,
+      "year": 2025,
+      "harvested_area": 20.0,
+      "productivity": 0.004,
+      "basin_count": 2,
+      "basin_coverage_share": 95.35,
+      "shared_basin_share": 95.35,
+      "basins": [
+        {
+          "name": "CAT BANDARLAMPUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 101.68,
+          "share_pct": 55.39
+        },
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 73.35,
+          "share_pct": 39.96
+        }
+      ]
+    },
+    {
+      "district_name": "Lampung Barat",
+      "district_area_km2": 2108.92,
+      "year": 2025,
+      "harvested_area": 5362.0,
+      "productivity": 0.0122,
+      "basin_count": 4,
+      "basin_coverage_share": 92.94,
+      "shared_basin_share": 92.94,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 866.81,
+          "share_pct": 41.1
+        },
+        {
+          "name": "CAT RANAU",
+          "kategori": "CAT lintas provinsi",
+          "is_cross_district": true,
+          "overlap_km2": 682.86,
+          "share_pct": 32.38
+        },
+        {
+          "name": "CAT KOTAAGUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 395.61,
+          "share_pct": 18.76
+        },
+        {
+          "name": "CAT GEDONGMENENG",
+          "kategori": "CAT lintas provinsi",
+          "is_cross_district": true,
+          "overlap_km2": 15.44,
+          "share_pct": 0.73
+        }
+      ]
+    },
+    {
+      "district_name": "Lampung Selatan",
+      "district_area_km2": 2225.73,
+      "year": 2025,
+      "harvested_area": 16437.0,
+      "productivity": 0.0066,
+      "basin_count": 3,
+      "basin_coverage_share": 85.47,
+      "shared_basin_share": 75.33,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 1673.1,
+          "share_pct": 75.17
+        },
+        {
+          "name": "CAT KALIANDA",
+          "kategori": "CAT dalam kabupaten/kota",
+          "is_cross_district": false,
+          "overlap_km2": 225.86,
+          "share_pct": 10.15
+        },
+        {
+          "name": "CAT BANDARLAMPUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 3.48,
+          "share_pct": 0.16
+        }
+      ]
+    },
+    {
+      "district_name": "Lampung Tengah",
+      "district_area_km2": 4556.21,
+      "year": 2025,
+      "harvested_area": 177931317.0,
+      "productivity": 0.0038,
+      "basin_count": 1,
+      "basin_coverage_share": 94.12,
+      "shared_basin_share": 94.12,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 4288.19,
+          "share_pct": 94.12
+        }
+      ]
+    },
+    {
+      "district_name": "Lampung Timur",
+      "district_area_km2": 3863.63,
+      "year": 2025,
+      "harvested_area": 722411.0,
+      "productivity": 0.0216,
+      "basin_count": 1,
+      "basin_coverage_share": 99.46,
+      "shared_basin_share": 99.46,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 3842.86,
+          "share_pct": 99.46
+        }
+      ]
+    },
+    {
+      "district_name": "Lampung Utara",
+      "district_area_km2": 2667.32,
+      "year": 2025,
+      "harvested_area": 11000.0,
+      "productivity": 0.0132,
+      "basin_count": 1,
+      "basin_coverage_share": 96.49,
+      "shared_basin_share": 96.49,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 2573.79,
+          "share_pct": 96.49
+        }
+      ]
+    },
+    {
+      "district_name": "Mesuji",
+      "district_area_km2": 2198.76,
+      "year": 2025,
+      "harvested_area": 4663.0,
+      "productivity": 0.008,
+      "basin_count": 0,
+      "basin_coverage_share": 0.0,
+      "shared_basin_share": 0.0,
+      "basins": []
+    },
+    {
+      "district_name": "Metro",
+      "district_area_km2": 73.2,
+      "year": 2025,
+      "harvested_area": 156.0,
+      "productivity": 0.0196,
+      "basin_count": 1,
+      "basin_coverage_share": 100.0,
+      "shared_basin_share": 100.0,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 73.2,
+          "share_pct": 100.0
+        }
+      ]
+    },
+    {
+      "district_name": "Pesawaran",
+      "district_area_km2": 1285.91,
+      "year": 2025,
+      "harvested_area": 2111.0,
+      "productivity": 0.0159,
+      "basin_count": 2,
+      "basin_coverage_share": 76.79,
+      "shared_basin_share": 76.79,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 663.92,
+          "share_pct": 51.63
+        },
+        {
+          "name": "CAT BANDARLAMPUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 323.49,
+          "share_pct": 25.16
+        }
+      ]
+    },
+    {
+      "district_name": "Pesisir Barat",
+      "district_area_km2": 2934.42,
+      "year": 2025,
+      "harvested_area": 5894.0,
+      "productivity": 0.0038,
+      "basin_count": 3,
+      "basin_coverage_share": 17.17,
+      "shared_basin_share": 17.17,
+      "basins": [
+        {
+          "name": "CAT GEDONGMENENG",
+          "kategori": "CAT lintas provinsi",
+          "is_cross_district": true,
+          "overlap_km2": 421.58,
+          "share_pct": 14.37
+        },
+        {
+          "name": "CAT RANAU",
+          "kategori": "CAT lintas provinsi",
+          "is_cross_district": true,
+          "overlap_km2": 73.2,
+          "share_pct": 2.49
+        },
+        {
+          "name": "CAT KOTAAGUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 9.1,
+          "share_pct": 0.31
+        }
+      ]
+    },
+    {
+      "district_name": "Pringsewu",
+      "district_area_km2": 616.6,
+      "year": 2025,
+      "harvested_area": 20.0,
+      "productivity": 0.0069,
+      "basin_count": 2,
+      "basin_coverage_share": 66.34,
+      "shared_basin_share": 65.31,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 402.68,
+          "share_pct": 65.31
+        },
+        {
+          "name": "CAT TALANGPADANG",
+          "kategori": "CAT dalam kabupaten/kota",
+          "is_cross_district": false,
+          "overlap_km2": 6.44,
+          "share_pct": 1.05
+        }
+      ]
+    },
+    {
+      "district_name": "Tanggamus",
+      "district_area_km2": 2945.18,
+      "year": 2025,
+      "harvested_area": 932.0,
+      "productivity": 0.0187,
+      "basin_count": 4,
+      "basin_coverage_share": 55.56,
+      "shared_basin_share": 35.1,
+      "basins": [
+        {
+          "name": "CAT KOTAAGUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 852.48,
+          "share_pct": 28.94
+        },
+        {
+          "name": "CAT TALANGPADANG",
+          "kategori": "CAT dalam kabupaten/kota",
+          "is_cross_district": false,
+          "overlap_km2": 604.0,
+          "share_pct": 20.51
+        },
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 174.7,
+          "share_pct": 5.93
+        },
+        {
+          "name": "CAT BANDARLAMPUNG",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 6.49,
+          "share_pct": 0.22
+        }
+      ]
+    },
+    {
+      "district_name": "Tulang Bawang",
+      "district_area_km2": 3112.84,
+      "year": 2025,
+      "harvested_area": 20776.0,
+      "productivity": 0.0072,
+      "basin_count": 1,
+      "basin_coverage_share": 70.21,
+      "shared_basin_share": 70.21,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 2185.4,
+          "share_pct": 70.21
+        }
+      ]
+    },
+    {
+      "district_name": "Tulang Bawang Barat",
+      "district_area_km2": 1255.92,
+      "year": 2025,
+      "harvested_area": 2845.0,
+      "productivity": 0.0125,
+      "basin_count": 1,
+      "basin_coverage_share": 65.14,
+      "shared_basin_share": 65.14,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 818.07,
+          "share_pct": 65.14
+        }
+      ]
+    },
+    {
+      "district_name": "Way Kanan",
+      "district_area_km2": 3519.55,
+      "year": 2025,
+      "harvested_area": 3545.0,
+      "productivity": 0.0051,
+      "basin_count": 2,
+      "basin_coverage_share": 89.17,
+      "shared_basin_share": 89.17,
+      "basins": [
+        {
+          "name": "CAT METRO-KOTABUMI",
+          "kategori": "CAT lintas kabupaten/kota",
+          "is_cross_district": true,
+          "overlap_km2": 2725.35,
+          "share_pct": 77.43
+        },
+        {
+          "name": "CAT BATURAJA",
+          "kategori": "CAT lintas provinsi",
+          "is_cross_district": true,
+          "overlap_km2": 413.07,
+          "share_pct": 11.74
+        }
+      ]
+    }
+  ]
+}
