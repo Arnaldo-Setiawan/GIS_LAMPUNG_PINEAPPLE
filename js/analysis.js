@@ -58,7 +58,28 @@
     window.dispatchEvent(new Event("resize")); // let charts re-measure after being shown
   }
 
+  // Hover / focus tooltips for table headers (th[data-tip])
+  function initHeaderTips() {
+    const tip = document.createElement("div");
+    tip.className = "th-tip"; tip.setAttribute("role", "tooltip"); tip.hidden = true;
+    document.body.appendChild(tip);
+    const show = (th) => {
+      tip.textContent = th.dataset.tip; tip.hidden = false;
+      const r = th.getBoundingClientRect(), w = tip.offsetWidth;
+      tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
+      tip.style.top = r.bottom + 6 + "px";
+    };
+    document.querySelectorAll("th[data-tip]").forEach((th) => {
+      th.addEventListener("mouseenter", () => show(th));
+      th.addEventListener("focus", () => show(th));
+      th.addEventListener("mouseleave", () => { tip.hidden = true; });
+      th.addEventListener("blur", () => { tip.hidden = true; });
+    });
+    window.addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initHeaderTips();
     let m = "easy"; try { m = localStorage.getItem("analysisMode") || "easy"; } catch (e) { /* ignore */ }
     setMode(m);
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));

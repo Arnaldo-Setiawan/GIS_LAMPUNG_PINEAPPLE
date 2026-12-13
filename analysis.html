@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Analysis: Cropland, Pineapple and Groundwater Basins in Lampung</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
 </head>
 <body data-mode="easy">
   <nav class="site-nav" aria-label="Page navigation">
@@ -75,7 +75,7 @@
         <h3>Districts (click a row to open it on the map)</h3>
         <div class="table-scroll">
           <table class="data-table" id="util-district-table">
-            <thead><tr><th>District</th><th>Class</th><th>Stress</th><th>Cropland %</th><th>Potential Mm&sup3;</th><th>Demand Mm&sup3;</th><th>Open land with headroom km&sup2;</th><th>Note</th></tr></thead>
+            <thead><tr><th>District</th><th class="has-tip" tabindex="0" data-tip="Utilization class: Over-utilized, Near limit, Low pressure, Under-utilized, Urban or No CAT mapped, based on the stress ratio." title="Utilization class: Over-utilized, Near limit, Low pressure, Under-utilized, Urban or No CAT mapped, based on the stress ratio.">Class</th><th class="has-tip" tabindex="0" data-tip="Stress ratio = estimated crop water demand ÷ groundwater potential. Above ~1 means demand exceeds what the basin can supply; a screening estimate, not measured extraction." title="Stress ratio = estimated crop water demand ÷ groundwater potential. Above ~1 means demand exceeds what the basin can supply; a screening estimate, not measured extraction.">Stress</th><th class="has-tip" tabindex="0" data-tip="Share of the area that is cropland according to ESA WorldCover 2021." title="Share of the area that is cropland according to ESA WorldCover 2021.">Cropland %</th><th class="has-tip" tabindex="0" data-tip="Groundwater potential (q1 + q2) of the basin(s) under this area, in million cubic metres per year." title="Groundwater potential (q1 + q2) of the basin(s) under this area, in million cubic metres per year.">Potential Mm&sup3;</th><th class="has-tip" tabindex="0" data-tip="Estimated crop water demand in million cubic metres per year: harvested hectares × an assumed water need per hectare." title="Estimated crop water demand in million cubic metres per year: harvested hectares × an assumed water need per hectare.">Demand Mm&sup3;</th><th class="has-tip" tabindex="0" data-tip="Open (non-cropland, non-forest) land lying in 5.5 km grid cells where groundwater still has headroom. Candidate area for expansion; check it is not protected." title="Open (non-cropland, non-forest) land lying in 5.5 km grid cells where groundwater still has headroom. Candidate area for expansion; check it is not protected.">Open land with headroom km&sup2;</th><th class="has-tip" tabindex="0" data-tip="Data-quality flag. " title="Data-quality flag. "check data" means WorldCover cropland and the reported harvested area disagree noticeably.">Note</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -85,7 +85,7 @@
         <h3>Groundwater basins</h3>
         <div class="table-scroll">
           <table class="data-table" id="util-basin-table">
-            <thead><tr><th>Basin</th><th>Class</th><th>Stress</th><th>Cropland %</th><th>Potential Mm&sup3;</th><th>Demand Mm&sup3;</th><th>Area km&sup2;</th></tr></thead>
+            <thead><tr><th>Basin</th><th class="has-tip" tabindex="0" data-tip="Utilization class: Over-utilized, Near limit, Low pressure, Under-utilized, Urban or No CAT mapped, based on the stress ratio." title="Utilization class: Over-utilized, Near limit, Low pressure, Under-utilized, Urban or No CAT mapped, based on the stress ratio.">Class</th><th class="has-tip" tabindex="0" data-tip="Stress ratio = estimated crop water demand ÷ groundwater potential. Above ~1 means demand exceeds what the basin can supply; a screening estimate, not measured extraction." title="Stress ratio = estimated crop water demand ÷ groundwater potential. Above ~1 means demand exceeds what the basin can supply; a screening estimate, not measured extraction.">Stress</th><th class="has-tip" tabindex="0" data-tip="Share of the area that is cropland according to ESA WorldCover 2021." title="Share of the area that is cropland according to ESA WorldCover 2021.">Cropland %</th><th class="has-tip" tabindex="0" data-tip="Groundwater potential (q1 + q2) of the basin(s) under this area, in million cubic metres per year." title="Groundwater potential (q1 + q2) of the basin(s) under this area, in million cubic metres per year.">Potential Mm&sup3;</th><th class="has-tip" tabindex="0" data-tip="Estimated crop water demand in million cubic metres per year: harvested hectares × an assumed water need per hectare." title="Estimated crop water demand in million cubic metres per year: harvested hectares × an assumed water need per hectare.">Demand Mm&sup3;</th><th class="has-tip" tabindex="0" data-tip="Total area of the groundwater basin in square kilometres." title="Total area of the groundwater basin in square kilometres.">Area km&sup2;</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -255,7 +255,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-title">Pineapple Production &amp; Groundwater Basins in Lampung Province</p>
+        <p class="footer-title">Crop Yield &amp; Groundwater Basins in Lampung Province</p>
         <p>Prepared by <strong>Arnaldo Setiawan</strong> and <strong>Artemius Jayden Leander</strong> &middot; GIS Course Project</p>
       </div>
       <div class="footer-attr">
@@ -271,6 +271,6 @@
   </footer>
 
 <script src="js/common.js"></script>
-  <script src="js/analysis.js"></script>
+  <script src="js/analysis.js?v=2"></script>
 </body>
 </html>
