@@ -740,3 +740,26 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Analysis page additions ---- */
+.site-nav{position:sticky;top:0;z-index:50;display:flex;gap:1.25rem;align-items:center;padding:.6rem 1rem;background:#fff;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+.site-nav a{color:#0f172a;text-decoration:none;font-weight:500}.site-nav a:hover{text-decoration:underline}
+.site-nav .back{font-weight:700;margin-right:auto}
+.content-section{scroll-margin-top:4rem}
+.badge{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;color:#fff;white-space:nowrap}
+.b-over{background:#c0392b}.b-near{background:#b97a00}.b-low{background:#3f8a3d}.b-under{background:#2e86c1}.b-none{background:#6b7280}.b-urban{background:#7c5cc0}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin:1rem 0}
+.sum-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.8rem}
+.sum-card .n{font-size:1.8rem;font-weight:700;margin:.3rem 0}.sum-card .who{font-size:.85rem;color:#475569}
+.figure-block{margin:1.25rem 0}.figure-block img{max-width:100%;height:auto;border:1px solid #e2e8f0;border-radius:8px}
+.figure-block figcaption{font-size:.85rem;color:#475569;margin-top:.4rem}
+.click-row{cursor:pointer}.click-row:hover,.click-row:focus{background:#f1f5f9;outline:none}
+.data-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.flag{color:#b45309;font-size:.8rem;font-weight:600}
+
+/* Simple / Advanced explanation switch */
+.mode-switch { margin-left: auto; display: inline-flex; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
+.mode-btn { border: 0; background: transparent; color: inherit; font: inherit; font-size: .85rem; padding: 4px 14px; cursor: pointer; }
+.mode-btn[aria-pressed="true"] { background: #111827; color: #fff; }
+body[data-mode="easy"] .adv { display: none !important; }
+body[data-mode="adv"] .easy { display: none !important; }

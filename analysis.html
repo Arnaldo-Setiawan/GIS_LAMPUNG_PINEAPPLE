@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis: Cropland, Pineapple and Groundwater Basins in Lampung</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-mode="easy">
+  <nav class="site-nav" aria-label="Page navigation">
+    <a href="index.html" class="back">&larr; Map</a>
+    <a href="#utilization">Utilization</a>
+    <a href="#findings">Findings</a>
+    <a href="#data-methods">Data &amp; methods</a>
+    <div class="mode-switch" role="group" aria-label="Explanation level">
+      <button type="button" class="mode-btn" data-mode="easy" aria-pressed="true">Simple</button>
+      <button type="button" class="mode-btn" data-mode="adv" aria-pressed="false">Advanced</button>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">GIS Course Project &middot; Lampung Province, Indonesia (15 Districts)</p>
+      <h1>Cropland, Pineapple and Groundwater Basins in Lampung</h1>
+      <p class="lead">
+        Is Lampung&rsquo;s farmland asking for more groundwater than its basins can supply?
+        <span class="adv">Includes the pineapple correlation analysis and the data behind both.</span>
+        The interactive map is on the <a href="index.html">map page</a>.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="content-section" id="utilization" aria-labelledby="util-heading">
+      <h2 id="util-heading">Cropland utilization versus groundwater basins</h2>
+      <p class="section-subtitle">Where cropping is heavy relative to the groundwater available, and where there is room.</p>
+      <div id="util-summary" class="sum-grid"></div>
+
+      <div class="card-surface">
+        <h3>What the results say</h3>
+        <ul class="clean-list">
+          <li><strong>Over-utilized:</strong> Metro, Pringsewu and Lampung Selatan. Estimated crop water demand is close to or above the groundwater potential of their basins.</li>
+          <li><strong>Near limit:</strong> Pesawaran, Tulang Bawang, Lampung Tengah and Lampung Timur have little spare capacity.</li>
+          <li><strong>Under-utilized:</strong> Tanggamus, Lampung Utara, Lampung Barat and Way Kanan use only a small share of potential, though most of that land is forest.</li>
+          <li><strong>Room to expand:</strong> open land in grid cells that still have headroom is largest in Lampung Timur (about 328 km&sup2;), Tulang Bawang (about 182) and Lampung Tengah (about 147). Check that this land is not protected.</li>
+          <li><strong>Not comparable:</strong> Bandar Lampung is mostly built-up; Mesuji and Pesisir Barat have almost no cropland over a mapped basin.</li>
+        </ul>
+      </div>
+
+      <div class="card-surface easy">
+        <h3>How to read this</h3>
+        <p>We estimate how much water the crops in each district need, then compare it with how much groundwater
+          the basins underneath can supply. A district that needs most of what its basins hold is
+          <strong>over-utilized</strong>. One that needs only a little has <strong>room to grow</strong>.
+          These are screening estimates, not measured pumping. Switch to <em>Advanced</em> for the method and tables.</p>
+      </div>
+
+      <div class="card-surface adv">
+        <h3>How the score works</h3>
+        <p>Stress ratio = crop water demand &divide; groundwater potential. Demand is paddy hectares &times;
+          <span data-meta="paddy_m3_ha"></span> m&sup3;/ha plus vegetable hectares &times;
+          <span data-meta="horti_m3_ha"></span> m&sup3;/ha (assumed placeholders), counted only for cropland over a mapped basin.
+          Potential is (q1 + q2) of each CAT, assumed to be million m&sup3; per year. Over-utilized is a ratio of
+          <span data-meta="over"></span> or more, near limit is <span data-meta="near"></span> or more. Under-utilized needs a low
+          ratio and cropland below <span data-meta="low_crop_share"></span>% of the district. Land cover is
+          <span data-meta="worldcover"></span>.</p>
+      </div>
+
+      <figure class="figure-block">
+        <img src="img/utilization_maps.png" alt="Four maps: cropland share, stress ratio, utilization class and hotspot grid for Lampung" loading="lazy" />
+        <figcaption>Utilization maps from the notebook. Open the map page for the interactive version.</figcaption>
+      </figure>
+
+      <div class="card-surface adv">
+        <h3>Districts (click a row to open it on the map)</h3>
+        <div class="table-scroll">
+          <table class="data-table" id="util-district-table">
+            <thead><tr><th>District</th><th>Class</th><th>Stress</th><th>Cropland %</th><th>Potential Mm&sup3;</th><th>Demand Mm&sup3;</th><th>Open land with headroom km&sup2;</th><th>Note</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-surface adv">
+        <h3>Groundwater basins</h3>
+        <div class="table-scroll">
+          <table class="data-table" id="util-basin-table">
+            <thead><tr><th>Basin</th><th>Class</th><th>Stress</th><th>Cropland %</th><th>Potential Mm&sup3;</th><th>Demand Mm&sup3;</th><th>Area km&sup2;</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="findings" aria-labelledby="findings-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="findings-heading">Pineapple findings</h2>
+          <p class="section-subtitle easy">Does sitting on a bigger groundwater basin make pineapple yield or harvest larger?</p>
+          <p class="section-subtitle adv">
+            Non-parametric Spearman rank correlation across Lampung&rsquo;s 15 districts.
+            Click any point on a scatter plot to open that district on the map.
+          </p>
+        </div>
+        <div class="scale-control adv" role="group" aria-label="Harvested area axis scale">
+          <span class="scale-label">Harvested Area Axis:</span>
+          <button type="button" class="btn-chip active" data-area-scale="linear">Linear</button>
+          <button type="button" class="btn-chip" data-area-scale="logarithmic">Log&#x2081;&#x2080;</button>
+        </div>
+      </div>
+
+      <div class="card-surface easy">
+        <h3>The short answer: not really</h3>
+        <ul class="clean-list">
+          <li>Most pineapple is grown in <strong>Lampung Tengah</strong> and <strong>Lampung Timur</strong>, on top of the large Metro&ndash;Kotabumi basin.</li>
+          <li>But other districts sit on the same basin and grow far less, so basin coverage alone does not explain how much pineapple a district produces.</li>
+          <li>Yield per tree is also unrelated to basin share. Farm scale, soil, rain and management probably matter more.</li>
+          <li>With only 15 districts, treat this as a hint, not proof.</li>
+        </ul>
+      </div>
+
+      <!-- Scatter Plots Grid -->
+      <div class="charts-grid adv">
+        <article class="chart-card">
+          <h3>Harvested Area vs. Cross-District CAT Share</h3>
+          <p class="chart-meta" id="meta-chart-0"></p>
+          <div class="chart-wrapper">
+            <canvas id="chart-area-basin" aria-label="Scatter plot of harvested area versus cross-district CAT basin share"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Productivity vs. Cross-District CAT Share</h3>
+          <p class="chart-meta" id="meta-chart-1"></p>
+          <div class="chart-wrapper">
+            <canvas id="chart-prod-basin" aria-label="Scatter plot of productivity versus cross-district CAT basin share"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Harvested Area vs. Productivity</h3>
+          <p class="chart-meta" id="meta-chart-2"></p>
+          <div class="chart-wrapper">
+            <canvas id="chart-area-prod" aria-label="Scatter plot of harvested area versus productivity"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- Spearman Correlation Table -->
+      <div class="findings-split adv">
+        <div class="card-surface">
+          <h3>Spearman Correlation Results</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="correlation-table">
+              <thead>
+                <tr>
+                  <th>Variable Pair</th>
+                  <th class="num">Spearman &rho;</th>
+                  <th class="num">p-value</th>
+                  <th class="num">n (districts)</th>
+                  <th>Statistical Signal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="5">Loading correlation results&hellip;</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Editable Interpretation Text Block (loaded directly from HTML) -->
+        <div class="card-surface interpretation-box">
+          <h3>Interpretation</h3>
+          <!--
+            EDITABLE INTERPRETATION BLOCK
+            Edit the 2-3 paragraphs inside #interpretation-editable below to update
+            the written findings on the page without touching JavaScript.
+          -->
+          <div id="interpretation-editable">
+            <p>
+              Across Lampung&rsquo;s 15 districts in 2025, pineapple harvested area is heavily concentrated
+              in <strong>Lampung Tengah</strong> (177,931,317 clumps) and <strong>Lampung Timur</strong>
+              (722,411 clumps), both of which sit largely atop the expansive cross-district
+              <strong>CAT Metro&ndash;Kotabumi</strong> groundwater basin (94.12% and 99.46% cross-district
+              basin share, respectively). Because several other districts also have high cross-district CAT
+              coverage (such as <strong>Metro</strong> at 100.00% and <strong>Lampung Utara</strong> at
+              96.49%) while cultivating far smaller pineapple areas, the rank correlation between harvested
+              area and cross-district basin share is weak and not statistically significant
+              (&rho; = 0.1197, p = 0.6708, n = 15).
+            </p>
+            <p>
+              Pineapple productivity (ton per tree) shows a weak positive rank correlation with
+              cross-district groundwater basin share (&rho; = 0.2663, p = 0.3374, n = 15) and a weak
+              negative rank correlation with harvested area (&rho; = &minus;0.1431, p = 0.6109, n = 15).
+              Neither relationship reaches statistical significance at &alpha; = 0.05. Notably, high per-tree
+              yields appear both in major producing <strong>Lampung Timur</strong> (0.0216 ton/tree) and
+              in smaller-area districts such as <strong>Metro</strong> (0.0196 ton/tree) and
+              <strong>Tanggamus</strong> (0.0187 ton/tree), whereas industrial-scale
+              <strong>Lampung Tengah</strong> records 0.0038 ton/tree.
+            </p>
+            <p>
+              Overall, while Lampung&rsquo;s primary pineapple belt overlays the CAT Metro&ndash;Kotabumi
+              aquifer system, district-level groundwater basin coverage alone does not explain variations
+              in pineapple output or yield. Plantation scale, soil properties, rainfall, and local farm
+              management likely drive much of the observed spatial pattern.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Per-District Data Table -->
+      <div class="card-surface district-table-card adv">
+        <div class="table-header-row">
+          <div>
+            <h3>Per-District Summary Table</h3>
+            <p class="panel-subtext">Click any row to open that district on the map.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="district-table">
+            <thead>
+              <tr>
+                <th>District (Kabupaten/Kota)</th>
+                <th class="num">Harvested Area (clumps)</th>
+                <th class="num">Productivity (ton/tree)</th>
+                <th class="num">CAT Basins (count)</th>
+                <th class="num">Cross-District CAT Share (%)</th>
+                <th class="num">District Area (km&sup2;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="6">Loading district table&hellip;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="content-section" id="data-methods" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">Data and Methods</h2>
+
+      <div class="card-surface easy">
+        <h3>Where the numbers come from</h3>
+        <ul class="clean-list">
+          <li><strong>Land cover:</strong> ESA WorldCover satellite map, used to find cropland.</li>
+          <li><strong>Crops:</strong> harvested area for paddy, vegetables and pineapple from Open Data Lampung (BPS).</li>
+          <li><strong>Groundwater basins:</strong> basin boundaries and potential from SIH3 Lampung.</li>
+          <li><strong>Districts:</strong> official boundaries from BIG.</li>
+        </ul>
+        <h3>What to keep in mind</h3>
+        <ul class="clean-list">
+          <li>Water needs per hectare are assumed, so results rank districts rather than measure real pumping.</li>
+          <li>Basin boundaries show where groundwater is connected, not where it is used.</li>
+          <li>Only 15 districts, so statistics are indicative.</li>
+        </ul>
+      </div>
+
+      <div class="card-surface adv">
+        <h3>Source Datasets</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Provider / Source</th>
+                <th>Key Variables &amp; Units</th>
+                <th>Format &amp; CRS</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Land cover</td><td>ESA WorldCover 10 m v200 (2021)</td>
+                <td>Classes 10&ndash;100; cropland = class 40</td><td>GeoTIFF tiles, EPSG:4326</td>
+                <td><a href="https://esa-worldcover.org/" target="_blank" rel="noopener">esa-worldcover.org</a></td>
+              </tr>
+              <tr>
+                <td>Paddy and vegetables</td><td>BPS / Open Data Lampung</td>
+                <td>Harvested area (ha), yield, production, 2025</td><td>CSV (by district)</td>
+                <td><a href="https://opendata.lampungprov.go.id/" target="_blank" rel="noopener">Open Data Lampung</a></td>
+              </tr>
+              <tr>
+                <td>Plantation crops</td><td>BPS / Open Data Lampung</td>
+                <td>Production by crop (tons), 2022</td><td>CSV (by district)</td>
+                <td><a href="https://opendata.lampungprov.go.id/" target="_blank" rel="noopener">Open Data Lampung</a></td>
+              </tr>
+              <tr>
+                <td>Pineapple Harvested Area</td>
+                <td>Open Data Provinsi Lampung</td>
+                <td>Harvested area in clumps (<em>rumpun</em>), 2020&ndash;2025</td>
+                <td>CSV (tabular by district)</td>
+                <td><a href="https://opendata.lampungprov.go.id/dataset/luas-panen-nanas-rumpun" target="_blank" rel="noopener">Dataset page</a></td>
+              </tr>
+              <tr>
+                <td>Pineapple Productivity</td>
+                <td>Open Data Provinsi Lampung</td>
+                <td>Productivity in ton per tree (<em>ton/pohon</em>), 2020&ndash;2025</td>
+                <td>CSV (tabular by district)</td>
+                <td><a href="https://opendata.lampungprov.go.id/dataset/produktivitas-nanas-tonpohon" target="_blank" rel="noopener">Dataset page</a></td>
+              </tr>
+              <tr>
+                <td>Groundwater Basins (CAT)</td>
+                <td>SIH3 Provinsi Lampung</td>
+                <td><code>NAMOBJ</code>, <code>kategori</code>, <code>luas</code> (km&sup2;), <code>q1</code>, <code>q2</code></td>
+                <td>GeoJSON / Shapefile, EPSG:4326</td>
+                <td><a href="https://sih3.lampungprov.go.id/berkas/uploads/pP7NzEOMXA0kboqLO7fstQJwjMOLdgto3wWjTJGf.txt" target="_blank" rel="noopener">Raw GeoJSON (.txt)</a></td>
+              </tr>
+              <tr>
+                <td>District Boundaries</td>
+                <td>BIG via <code>dmxsan/indonesia-admin-boundaries</code></td>
+                <td>15 Kabupaten/Kota polygons (<code>WADMKK</code>, <code>WADMPR</code>)</td>
+                <td>GeoJSON, EPSG:4326</td>
+                <td><a href="https://github.com/dmxsan/indonesia-admin-boundaries" target="_blank" rel="noopener">GitHub repo</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="methods-grid adv">
+        <div class="card-surface">
+          <h3>Preparation &amp; Spatial Analysis Steps</h3>
+          <ol class="clean-list">
+            <li>
+              <strong>Name Normalization &amp; Filtering:</strong> Removed the provincial summary row
+              (<code>Provinsi Lampung</code>) and standardized district names via a lookup table
+              (e.g., <code>Kota Bandar Lampung</code> &rarr; <code>Bandar Lampung</code>,
+              <code>Kota Metro</code> &rarr; <code>Metro</code>).
+            </li>
+            <li>
+              <strong>Temporal Alignment:</strong> Selected the latest year present in both pineapple
+              tables (<strong>2025</strong>) while retaining the 2020&ndash;2025 time series in feature metadata.
+            </li>
+            <li>
+              <strong>Metric Overlay in EPSG:32748:</strong> Reprojected district and CAT geometries to
+              WGS 84 / UTM Zone 48S (<code>EPSG:32748</code>), computed polygon intersections (filtering
+              boundary slivers below 0.05 km&sup2;), and calculated per-district union shares for all CAT
+              basins and cross-district basins (<code>kategori</code> containing <em>lintas</em>).
+            </li>
+            <li>
+              <strong>Simplification &amp; Export:</strong> Simplified geometries preserving topology,
+              rounded coordinates to 5 decimal places, kept each file well under 2 MB, and exported to
+              <code>EPSG:4326</code>.
+            </li>
+            <li>
+              <strong>Statistical Correlation:</strong> Computed two-sided Spearman rank correlations
+              (<code>scipy.stats.spearmanr</code>) on non-null district pairs, preserving missing values
+              as <code>null</code> (&ldquo;no data&rdquo;), never zero.
+            </li>
+                      <li>
+              <strong>Utilization analysis:</strong> Cropland from WorldCover (about 50 m) was counted per
+              district and per CAT basin; estimated crop water demand (paddy and vegetable area times an assumed
+              m&sup3;/ha) was divided by basin groundwater potential (q1 + q2 per km&sup2;). See the
+              <a href="#utilization">utilization section</a>.
+            </li>
+          </ol>
+        </div>
+
+        <div class="card-surface limitations-card">
+          <h3>Limitations</h3>
+          <ul class="clean-list">
+            <li>
+              <strong>Small sample size (n = 15):</strong> Only 15 districts exist in Lampung Province,
+              so statistical power is low and correlation results are indicative only.
+            </li>
+            <li>
+              <strong>Correlation is not causation:</strong> Any spatial or statistical association
+              between pineapple metrics and groundwater basins does not prove a causal hydrological link.
+            </li>
+            <li>
+              <strong>Modifiable areal unit &amp; aggregation:</strong> District-level averages and totals
+              hide substantial within-district variation (for example, localized commercial plantations
+              versus smallholder plots).
+            </li>
+            <li>
+              <strong>Multi-provider heterogeneity:</strong> Agricultural statistics and hydrogeological
+              basin boundaries come from different institutional providers, methodologies, and reference years.
+            </li>
+            <li>
+              <strong>Basin extent &ne; groundwater extraction:</strong> The CAT layer delineates the
+              subsurface groundwater basin boundary and hydrogeological category, not actual irrigation
+              pumping or agricultural water use.
+            </li>
+                      <li>
+              <strong>Assumed water needs:</strong> Per-hectare water use and the meaning of q1/q2 are
+              assumptions, so the stress ratio ranks districts rather than measuring real extraction.
+            </li>
+            <li>
+              <strong>Tree crops and years:</strong> Plantation crops are mapped as tree cover and the plantation
+              table is from 2022, so they are excluded from the demand estimate.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">Pineapple Production &amp; Groundwater Basins in Lampung Province</p>
+        <p>Prepared by <strong>Aldo</strong> and <strong>[Partner Name]</strong> &middot; GIS Course Project</p>
+      </div>
+      <div class="footer-attr">
+        <p>
+          Land cover: contains ESA WorldCover 2021 data (CC BY 4.0). Data: Open Data Provinsi Lampung, SIH3 Provinsi Lampung, Badan Informasi Geospasial (BIG) via
+          <code>indonesia-admin-boundaries</code>.
+        </p>
+        <p>
+          Basemap: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js 4.4.4 (pinned) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="js/common.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/analysis.js"></script>
+</body>
+</html>

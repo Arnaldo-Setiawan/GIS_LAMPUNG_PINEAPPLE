@@ -1,3 +1,24 @@
+# Lampung: cropland utilization, pineapple and groundwater basins
+
+## Structure (two pages)
+- `index.html` - full-screen map (Leaflet). Click a district or groundwater basin for a detail panel; switch the colouring in the layers menu; optional 5.5 km hotspot grid. Links: `#district=Name`, `#basin=CAT NAME`.
+- `analysis.html` - utilization summary and tables, pineapple correlation charts, data sources, methods, limitations.
+- `js/fullmap.js` (map), `js/common.js` + `js/charts.js` + `js/analysis.js` (analysis page), `css/map-page.css`, `css/style.css`.
+- `data/` - `districts.geojson`, `cat.geojson`, `stats.json`, `detail.json`, `hotspot_grid.geojson`.
+
+## Run
+The pages load JSON, so serve the folder: `python -m http.server 8000`, then open http://localhost:8000. Internet is needed for map tiles and the Leaflet/Chart.js CDNs.
+
+## Regenerate the utilization data
+1. Run `notebook/utilization_analysis.ipynb` (needs the WorldCover tiles; writes `results/`).
+2. Run `python notebook/build_web_data.py` (writes `data/detail.json`, `data/hotspot_grid.geojson`, `img/utilization_maps.png`).
+
+Water needs per hectare and the q1/q2 units are assumptions (see the notebook parameters); WorldCover: ESA WorldCover 2021, CC BY 4.0.
+
+---
+
+(Earlier README follows.)
+
 # Pineapple Production and Groundwater Basins in Lampung Province, Indonesia
 
 A static, single-page interactive web map and statistical summary built for a GIS course project. It overlays district-level pineapple cultivation (harvested area and productivity) with groundwater basin (*Cekungan Air Tanah*, CAT) polygons across all 15 districts (*kabupaten/kota*) of Lampung Province, Indonesia, and evaluates monotonic associations using Spearman rank correlation.
