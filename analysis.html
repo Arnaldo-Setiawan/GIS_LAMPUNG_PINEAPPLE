@@ -10,7 +10,6 @@
   <nav class="site-nav" aria-label="Page navigation">
     <a href="index.html" class="back">&larr; Map</a>
     <a href="#utilization">Utilization</a>
-    <a href="#findings">Findings</a>
     <a href="#data-methods">Data &amp; methods</a>
     <div class="mode-switch" role="group" aria-label="Explanation level">
       <button type="button" class="mode-btn" data-mode="easy" aria-pressed="true">Simple</button>
@@ -24,7 +23,6 @@
       <h1>Cropland, Pineapple and Groundwater Basins in Lampung</h1>
       <p class="lead">
         Is Lampung&rsquo;s farmland asking for more groundwater than its basins can supply?
-        <span class="adv">Includes the pineapple correlation analysis and the data behind both.</span>
         The interactive map is on the <a href="index.html">map page</a>.
       </p>
     </div>
@@ -93,151 +91,6 @@
         </div>
       </div>
     </section>
-
-    <section class="content-section" id="findings" aria-labelledby="findings-heading">
-      <div class="section-header-row">
-        <div>
-          <h2 id="findings-heading">Pineapple findings</h2>
-          <p class="section-subtitle easy">Does sitting on a bigger groundwater basin make pineapple yield or harvest larger?</p>
-          <p class="section-subtitle adv">
-            Non-parametric Spearman rank correlation across Lampung&rsquo;s 15 districts.
-            Click any point on a scatter plot to open that district on the map.
-          </p>
-        </div>
-        <div class="scale-control adv" role="group" aria-label="Harvested area axis scale">
-          <span class="scale-label">Harvested Area Axis:</span>
-          <button type="button" class="btn-chip active" data-area-scale="linear">Linear</button>
-          <button type="button" class="btn-chip" data-area-scale="logarithmic">Log&#x2081;&#x2080;</button>
-        </div>
-      </div>
-
-      <div class="card-surface easy">
-        <h3>The short answer: not really</h3>
-        <ul class="clean-list">
-          <li>Most pineapple is grown in <strong>Lampung Tengah</strong> and <strong>Lampung Timur</strong>, on top of the large Metro&ndash;Kotabumi basin.</li>
-          <li>But other districts sit on the same basin and grow far less, so basin coverage alone does not explain how much pineapple a district produces.</li>
-          <li>Yield per tree is also unrelated to basin share. Farm scale, soil, rain and management probably matter more.</li>
-          <li>With only 15 districts, treat this as a hint, not proof.</li>
-        </ul>
-      </div>
-
-      <!-- Scatter Plots Grid -->
-      <div class="charts-grid adv">
-        <article class="chart-card">
-          <h3>Harvested Area vs. Cross-District CAT Share</h3>
-          <p class="chart-meta" id="meta-chart-0"></p>
-          <div class="chart-wrapper">
-            <canvas id="chart-area-basin" aria-label="Scatter plot of harvested area versus cross-district CAT basin share"></canvas>
-          </div>
-        </article>
-
-        <article class="chart-card">
-          <h3>Productivity vs. Cross-District CAT Share</h3>
-          <p class="chart-meta" id="meta-chart-1"></p>
-          <div class="chart-wrapper">
-            <canvas id="chart-prod-basin" aria-label="Scatter plot of productivity versus cross-district CAT basin share"></canvas>
-          </div>
-        </article>
-
-        <article class="chart-card">
-          <h3>Harvested Area vs. Productivity</h3>
-          <p class="chart-meta" id="meta-chart-2"></p>
-          <div class="chart-wrapper">
-            <canvas id="chart-area-prod" aria-label="Scatter plot of harvested area versus productivity"></canvas>
-          </div>
-        </article>
-      </div>
-
-      <!-- Spearman Correlation Table -->
-      <div class="findings-split adv">
-        <div class="card-surface">
-          <h3>Spearman Correlation Results</h3>
-          <div class="table-scroll">
-            <table class="data-table" id="correlation-table">
-              <thead>
-                <tr>
-                  <th>Variable Pair</th>
-                  <th class="num">Spearman &rho;</th>
-                  <th class="num">p-value</th>
-                  <th class="num">n (districts)</th>
-                  <th>Statistical Signal</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td colspan="5">Loading correlation results&hellip;</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Editable Interpretation Text Block (loaded directly from HTML) -->
-        <div class="card-surface interpretation-box">
-          <h3>Interpretation</h3>
-          <!--
-            EDITABLE INTERPRETATION BLOCK
-            Edit the 2-3 paragraphs inside #interpretation-editable below to update
-            the written findings on the page without touching JavaScript.
-          -->
-          <div id="interpretation-editable">
-            <p>
-              Across Lampung&rsquo;s 15 districts in 2025, pineapple harvested area is heavily concentrated
-              in <strong>Lampung Tengah</strong> (177,931,317 clumps) and <strong>Lampung Timur</strong>
-              (722,411 clumps), both of which sit largely atop the expansive cross-district
-              <strong>CAT Metro&ndash;Kotabumi</strong> groundwater basin (94.12% and 99.46% cross-district
-              basin share, respectively). Because several other districts also have high cross-district CAT
-              coverage (such as <strong>Metro</strong> at 100.00% and <strong>Lampung Utara</strong> at
-              96.49%) while cultivating far smaller pineapple areas, the rank correlation between harvested
-              area and cross-district basin share is weak and not statistically significant
-              (&rho; = 0.1197, p = 0.6708, n = 15).
-            </p>
-            <p>
-              Pineapple productivity (ton per tree) shows a weak positive rank correlation with
-              cross-district groundwater basin share (&rho; = 0.2663, p = 0.3374, n = 15) and a weak
-              negative rank correlation with harvested area (&rho; = &minus;0.1431, p = 0.6109, n = 15).
-              Neither relationship reaches statistical significance at &alpha; = 0.05. Notably, high per-tree
-              yields appear both in major producing <strong>Lampung Timur</strong> (0.0216 ton/tree) and
-              in smaller-area districts such as <strong>Metro</strong> (0.0196 ton/tree) and
-              <strong>Tanggamus</strong> (0.0187 ton/tree), whereas industrial-scale
-              <strong>Lampung Tengah</strong> records 0.0038 ton/tree.
-            </p>
-            <p>
-              Overall, while Lampung&rsquo;s primary pineapple belt overlays the CAT Metro&ndash;Kotabumi
-              aquifer system, district-level groundwater basin coverage alone does not explain variations
-              in pineapple output or yield. Plantation scale, soil properties, rainfall, and local farm
-              management likely drive much of the observed spatial pattern.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Per-District Data Table -->
-      <div class="card-surface district-table-card adv">
-        <div class="table-header-row">
-          <div>
-            <h3>Per-District Summary Table</h3>
-            <p class="panel-subtext">Click any row to open that district on the map.</p>
-          </div>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table" id="district-table">
-            <thead>
-              <tr>
-                <th>District (Kabupaten/Kota)</th>
-                <th class="num">Harvested Area (clumps)</th>
-                <th class="num">Productivity (ton/tree)</th>
-                <th class="num">CAT Basins (count)</th>
-                <th class="num">Cross-District CAT Share (%)</th>
-                <th class="num">District Area (km&sup2;)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td colspan="6">Loading district table&hellip;</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
 
     <section class="content-section" id="data-methods" aria-labelledby="methods-heading">
       <h2 id="methods-heading">Data and Methods</h2>
@@ -403,7 +256,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-title">Pineapple Production &amp; Groundwater Basins in Lampung Province</p>
-        <p>Prepared by <strong>Aldo</strong> and <strong>[Partner Name]</strong> &middot; GIS Course Project</p>
+        <p>Prepared by <strong>Arnaldo Setiawan</strong> and <strong>Artemius Jayden Leander</strong> &middot; GIS Course Project</p>
       </div>
       <div class="footer-attr">
         <p>
@@ -417,13 +270,7 @@
     </div>
   </footer>
 
-  <!-- Chart.js 4.4.4 (pinned) -->
-  <script
-    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"
-    crossorigin="anonymous"
-  ></script>
-  <script src="js/common.js"></script>
-  <script src="js/charts.js"></script>
+<script src="js/common.js"></script>
   <script src="js/analysis.js"></script>
 </body>
 </html>
